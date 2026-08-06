@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vũ Bão ❤️ Qanh</title>
+<style>
+body{margin:0;padding:22px 12px;min-height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#fff0f5,#ffe2ec,#fff8fb);font-family:Arial,sans-serif;color:#5b2333}
+.card{width:min(94vw,540px);padding:28px 22px;text-align:center;background:#ffffffdf;border-radius:30px;box-shadow:0 20px 60px #aa3c642e}
+.heart{font-size:58px;animation:pulse 1.2s infinite}@keyframes pulse{50%{transform:scale(1.1)}}
+.small{letter-spacing:2px;color:#b66a80;font-size:13px}h1{color:#b72f59}
+.photo{width:100%;max-height:520px;object-fit:cover;border-radius:22px;margin:18px 0;box-shadow:0 12px 30px #8e31542b}
+.message{line-height:1.8;font-size:16px}.question{font-size:22px;font-weight:bold;color:#9e234b;margin:22px 0 12px}
+button{border:0;border-radius:999px;padding:13px 23px;margin:6px;font-size:16px;font-weight:bold;cursor:pointer}
+#yes{background:#e83e70;color:#fff}#no{background:#f1e4e9;color:#805264;position:relative}
+#musicBtn{background:#b72f59;color:white}#status{min-height:26px;color:#d1285d;font-weight:bold}
+.music{margin-top:20px;padding:14px;border-radius:18px;background:#fff4f7;color:#8b5a68}
+.signature{margin-top:18px;color:#9c6474;font-style:italic}
+</style></head><body><main class="card">
+<div class="small">MỘT ĐIỀU VŨ BÃO MUỐN NÓI</div><div class="heart">❤️</div><h1>Qanh à...</h1>
+<img class="photo" src="anh-ky-niem.jpg" alt="Kỷ niệm">
+<div class="message">Có một chuyện tớ đã muốn nói với cậu từ lâu...<br><br>
+Tớ không biết từ lúc nào sự xuất hiện của Qanh lại trở thành một điều rất đặc biệt với tớ.
+Tớ thích những lúc được nói chuyện với cậu, thích những khoảnh khắc có cậu và muốn sau này có thêm thật nhiều kỷ niệm như thế này.<br><br>
+Tớ không hứa sẽ là người hoàn hảo, nhưng tớ hứa sẽ thật lòng, quan tâm cậu và trân trọng tình cảm này.<br><br>
+<b>Qanh, tớ thích cậu. ❤️</b><br>Cậu đồng ý để Vũ Bão được ở bên cậu chứ?</div>
+<div class="music">🎵 <b>Một giai điệu dành riêng cho Qanh</b><br>
+<button id="musicBtn" onclick="toggleMusic()">▶️ Bật nhạc</button>
+<audio id="music" loop><source src="nhac-lang-man-original.wav" type="audio/wav"></audio>
+</div>
+<div class="question">Qanh chọn câu trả lời nhé 🥺</div>
+<button id="yes" onclick="yes()">Đồng ý ❤️</button><button id="no" onmouseover="moveNo()">Để tớ suy nghĩ 😳</button>
+<div id="status"></div><div class="signature">— Vũ Bão 💌</div></main>
+<script>
+const music=document.getElementById('music');
+function toggleMusic(){if(music.paused){music.play();musicBtn.textContent='⏸️ Tạm dừng nhạc'}else{music.pause();musicBtn.textContent='▶️ Bật nhạc'}}
+function yes(){document.getElementById('status').textContent='Aaaaa 🥹❤️ Cảm ơn Qanh! Vậy mình là một đôi nhé! 💕';for(let i=0;i<30;i++){let h=document.createElement('div');h.textContent='❤️';h.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:100vh;font-size:24px;transition:2.5s;z-index:9`;document.body.appendChild(h);setTimeout(()=>{h.style.transform='translateY(-110vh)';h.style.opacity=0},30);setTimeout(()=>h.remove(),2700)}}
+function moveNo(){let b=document.getElementById('no');b.style.transform=`translate(${Math.random()*160-80}px,${Math.random()*100-50}px)`}
+</script></body></html>
