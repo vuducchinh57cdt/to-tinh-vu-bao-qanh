@@ -1,348 +1,86 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vũ Bão ❤️ Qanh</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  color: #5a263d;
-
-  background:
-    linear-gradient(rgba(255,245,250,.78), rgba(255,245,250,.78)),
-    url("anh-ky-niem.jpg") center/cover fixed;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.wrap {
-  width: 100%;
-  max-width: 650px;
-}
-
-.card {
-  background: rgba(255,255,255,.94);
-  border-radius: 28px;
-  padding: 28px 22px;
-  text-align: center;
-
-  box-shadow:
-    0 20px 60px rgba(80,20,50,.25);
-
-  backdrop-filter: blur(8px);
-}
-
-.small {
-  font-size: 14px;
-  color: #b24d72;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-.heart {
-  font-size: 45px;
-  margin: 8px 0;
-  animation: beat 1.2s infinite;
-}
-
-h1 {
-  margin: 8px 0 20px;
-  font-size: 38px;
-  color: #c13d70;
-}
-
-.message {
-  font-size: 17px;
-  line-height: 1.8;
-}
-
-.message b {
-  color: #c13d70;
-}
-
-.memory {
-  margin: 22px 0;
-}
-
-.memory img {
-  width: 100%;
-  max-height: 520px;
-  object-fit: cover;
-  border-radius: 22px;
-
-  box-shadow:
-    0 10px 30px rgba(80,20,50,.2);
-}
-
-.music {
-  margin: 22px 0;
-  padding: 16px;
-  border-radius: 18px;
-  background: #fff0f5;
-}
-
-button {
-  border: 0;
-  border-radius: 999px;
-  padding: 13px 22px;
-  margin: 6px;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .2s;
-}
-
-button:active {
-  transform: scale(.95);
-}
-
-#musicBtn {
-  background: #e883a8;
-  color: white;
-}
-
-#yes {
-  background: #e83e70;
-  color: white;
-  box-shadow: 0 8px 20px rgba(232,62,112,.3);
-}
-
-#no {
-  background: #f1f1f1;
-  color: #555;
-}
-
-.question {
-  font-size: 21px;
-  font-weight: 700;
-  margin: 24px 0 12px;
-}
-
-#status {
-  min-height: 32px;
-  font-weight: 700;
-  font-size: 18px;
-  color: #d13d70;
-  margin-top: 15px;
-}
-
-.signature {
-  margin-top: 25px;
-  font-style: italic;
-  color: #9b4968;
-}
-
-@keyframes beat {
-  0%, 100% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.15);
-  }
-}
-
-.floating-heart {
-  position: fixed;
-  pointer-events: none;
-  z-index: 9999;
-  font-size: 25px;
-  transition: transform 2.2s ease, opacity 2.2s ease;
-}
-
-@media (max-width: 600px) {
-  body {
-    padding: 12px;
-    background-attachment: scroll;
-  }
-
-  .card {
-    padding: 22px 15px;
-    border-radius: 22px;
-  }
-
-  h1 {
-    font-size: 34px;
-  }
-
-  .message {
-    font-size: 16px;
-  }
-
-  .memory img {
-    max-height: 500px;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<div class="wrap">
-<main class="card">
-
-  <div class="small">💌 MỘT ĐIỀU VŨ BÃO MUỐN NÓI</div>
-
-  <div class="heart">❤️</div>
-
-  <h1>Qanh à...</h1>
-
-  <div class="message">
-    Có một chuyện tớ đã muốn nói với cậu từ lâu...<br><br>
-
-    Tớ không biết từ lúc nào sự xuất hiện của Qanh
-    lại trở thành một điều rất đặc biệt với tớ.
-<br><br>
-
-    Tớ thích những lúc được nói chuyện với cậu,
-    thích những khoảnh khắc có cậu và muốn sau này
-    sẽ có thêm thật nhiều kỷ niệm như thế.
-
-    <br><br>
-
-    Tớ không hứa sẽ là người hoàn hảo,
-    nhưng tớ hứa sẽ thật lòng và trân trọng tình cảm này.
-
-    <br><br>
-
-    <b>Qanh, tớ thích cậu. ❤️</b>
-
-    <br><br>
-
-    Cậu đồng ý để Vũ Bão được ở bên cậu chứ?
-  </div>
-
-  <div class="memory">
-    <img src="anh-ky-niem.jpg" alt="Ảnh kỷ niệm">
-  </div>
-
-  <div class="music">
-    🎵 <b>Giai điệu dành riêng cho Qanh</b>
-
-    <br><br>
-
-    <button id="musicBtn" onclick="toggleMusic()">
-      ▶️ Bật nhạc
-    </button>
-
-    <audio id="music" loop>
-      <source src="hon-ca-yeu.mp3" type="audio/mpeg">
-    </audio>
-  </div>
-
-  <div class="question">
-    Qanh cho tớ câu trả lời nhé 🥺
-  </div>
-
-  <button id="yes" onclick="yes()">
-    Đồng ý ❤️
-  </button>
-
-  <button id="no" onmouseover="moveNo()" ontouchstart="moveNo()">
-    Để tớ suy nghĩ 😳
-  </button>
-
-  <div id="status"></div>
-
-  <div class="signature">
-    — Vũ Bão 💌
-  </div>
-
-</main>
-</div>
-
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#fff;
+background:#2b1420 url("anh-ky-niem.jpg") center/cover fixed no-repeat}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(30,7,18,.58),rgba(30,7,18,.70))}
+.wrap{min-height:100vh;padding:22px 12px 40px;display:flex;justify-content:center;align-items:center}
+.card{width:min(94vw,560px);padding:27px 19px;text-align:center;background:rgba(55,17,34,.48);
+backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border:1px solid #ffffff45;border-radius:28px;box-shadow:0 18px 60px #0006}
+.heart{font-size:54px;animation:pulse 1.2s infinite}@keyframes pulse{50%{transform:scale(1.1)}}
+.small{font-size:12px;letter-spacing:2px}.h1{font-size:37px;margin:7px 0 24px;text-shadow:0 3px 12px #0007}
+.message{font-size:16px;line-height:1.85;text-shadow:0 2px 7px #000}
+.music{margin:22px 0 8px;padding:14px;border-radius:18px;background:#ffffff22}
+button{border:0;border-radius:999px;padding:13px 22px;margin:6px;font-size:16px;font-weight:700}
+#musicBtn,#yes{background:#e83e70;color:#fff}#no{background:#fff;color:#805264;position:relative}
+.question{font-size:21px;font-weight:700;margin:22px 0 10px}#status{min-height:28px;font-weight:700}.signature{margin-top:18px;font-style:italic}
+@media(max-width:600px){.card{width:96vw;padding:24px 15px}.h1{font-size:34px}}
+</style></head><body><div class="wrap"><main class="card">
+<div class="small">MỘT ĐIỀU VŨ BÃO MUỐN NÓI</div><div class="heart">❤️</div><div class="h1">Qanh à...</div>
+<div class="message">Có một chuyện tớ đã muốn nói với cậu từ lâu...<br><br>
+Tớ không biết từ lúc nào sự xuất hiện của Qanh lại trở thành một điều rất đặc biệt với tớ.
+Tớ thích những lúc được nói chuyện với cậu, thích những khoảnh khắc có cậu và muốn sau này có thêm thật nhiều kỷ niệm như thế này.<br><br>
+Tớ không hứa sẽ là người hoàn hảo, nhưng tớ hứa sẽ thật lòng, quan tâm cậu và trân trọng tình cảm này.<br><br>
+<b>Qanh, tớ thích cậu. ❤️</b><br>Cậu đồng ý để Vũ Bão được ở bên cậu chứ?</div>
+<div class="music">🎵 <b>Giai điệu dành riêng cho Qanh</b><br>
+<button id="musicBtn" onclick="toggleMusic()">▶️ Bật nhạc</button>
+<audio id="music" loop><source src="hon-ca-yeu.mp3" type="audio/wav"></audio></div>
+<div class="question">Qanh chọn câu trả lời nhé 🥺</div>
+<button id="yes" onclick="yes()">Đồng ý ❤️</button><button id="no" onmouseover="moveNo()">Để tớ suy nghĩ 😳</button>
+<div id="status"></div><div class="signature">— Vũ Bão 💌</div></main></div>
 <script>
-
 const music = document.getElementById("music");
-const musicBtn = document.getElementById("musicBtn");
-const status = document.getElementById("status");
-const no = document.getElementById("no");
+const mb = document.getElementById("musicBtn");
+const statusBox = document.getElementById("status");
 
 function toggleMusic() {
-
-  if (music.paused) {
-
-    music.play()
-      .then(() => {
-        musicBtn.textContent = "⏸️ Tạm dừng nhạc";
-      })
-      .catch(() => {
-        musicBtn.textContent = "▶️ Bấm lại để phát nhạc";
-      });
-
-  } else {
-
-    music.pause();
-    musicBtn.textContent = "▶️ Bật nhạc";
-
-  }
+    if (music.paused) {
+        music.play();
+        mb.textContent = "⏸️ Tạm dừng nhạc";
+    } else {
+        music.pause();
+        mb.textContent = "▶️ Bật nhạc";
+    }
 }
-
 
 function yes() {
+    statusBox.textContent = "Aaaaa 💗💗 Cảm ơn Qanh! Vậy mình là một đôi nhé! 💗";
 
-  status.textContent =
-    "Aaaaa 😭❤️ Cảm ơn Qanh! Vậy mình là một đôi nhé! ❤️";
+    for (let i = 0; i < 35; i++) {
+        let h = document.createElement("div");
+        h.textContent = "💗 💕 💖 💘";
+        
+        h.style.cssText = `
+            position: fixed;
+            left: ${Math.random() * 100}vw;
+            top: 100vh;
+            font-size: ${18 + Math.random() * 22}px;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 2s ease, opacity 2s ease;
+        `;
 
-  for (let i = 0; i < 35; i++) {
+        document.body.appendChild(h);
 
-    const heart = document.createElement("div");
+        setTimeout(() => {
+            h.style.transform =
+                `translateY(-110vh) rotate(${360 + Math.random() * 360}deg)`;
+            h.style.opacity = "0";
+        }, 50);
 
-    heart.className = "floating-heart";
-
-    heart.textContent =
-      ["❤️","💕","💗","💖","💘"][Math.floor(Math.random() * 5)];
-
-    heart.style.left =
-      Math.random() * 100 + "vw";
-
-    heart.style.top = "100vh";
-
-    heart.style.fontSize =
-      (18 + Math.random() * 25) + "px";
-
-    document.body.appendChild(heart);
-
-    setTimeout(() => {
-
-      heart.style.transform =
-        `translateY(-110vh)
-         rotate(${Math.random() * 720 - 360}deg)`;
-
-      heart.style.opacity = "0";
-
-    }, 50);
-
-    setTimeout(() => {
-      heart.remove();
-    }, 2300);
-
-  }
+        setTimeout(() => {
+            h.remove();
+        }, 2200);
+    }
 }
-
 
 function moveNo() {
+    const no = document.getElementById("no");
 
-  const x = Math.random() * 140 - 70;
-  const y = Math.random() * 90 - 45;
-
-  no.style.transform =
-    `translate(${x}px, ${y}px)`;
+    no.style.transform =
+        `translate(${Math.random() * 140 - 70}px,
+                   ${Math.random() * 90 - 45}px)`;
 }
-
-</script>
-
-</body>
-</html>
+</script></body></html>
